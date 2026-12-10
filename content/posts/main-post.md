@@ -13,24 +13,21 @@ toc-auto-numbering: true
 
 ## Development
 ### Medium-Scale Abstraction
-What functionality does your code sample abstract away?
-How does it mechanical achieve abstraction?
-What purpose does this abstraction serve in your larger program?
 
 ### Medium-Scale Architecture
-What architectural pattern does your program employ?
-What components result from this pattern in your program?
-What technologies and/or libraries make-up each of the components?
+We utilize a client server architectural pattern, which means we have our database which stores user info and reviews and is separated from the app that requests data from the database. where the user has access to data by sending specefic requests for menu data to the server being hosted by Supabase, and only data table entries associated with their specefic user ID/session token if not the general menu. This results in us utilizing SQL calls to supabase for whenever the user requests new data thorugh calls from our home screen, review viewer, and review lookup that get called when our flutter code calls on it. Our libraries are mostly standard libraries for the actual functionality of the app along with supabase_flutter to work with supabase and shared_preferences that is meant to hold store login session info when the app is closed.
 
 ## Verification
 ### Testing strategies
-According to code coverage tools, what aspects of this component are covered with tests?
-What kinds of tests are they?
-For code that is not covered by tests, why did you not cover them?
+I was required to test the code for lib/auth since this is where the core componentns of logging in/creating an accoutn are housed. With most of the tests being of two types, unit tests that test the functionality of the what we made in lib/auth that utilizes dart logic and widget tests which are focused on the the widgets that coem from the Flutter SDK that tests the UI tools used by us from their widget system. Flutter has a built in way to test coverage which can be filtered for specefic directories, after running it for this directory that is meant for signup everything but the supabase_auth_service.dart has 100% coverage the reason this one didn't get complete coverage is due to the difficulty in testing the calls being made in this file. Since it is making requests to supabase short of mkaing a a client open and run tests or simulating supabase in some manner without doing so it is not possible to test without creating an intermediate tool to do so.
+
+![Homescreen prototype](/images/TstCv.png)
 
 ### Testing Infrastructure
-How have you automated your tests so that they both take “1-click” to run and run automatically as part of build validation.
-Describe a specific occurrence in which your testing infrastructure saved you and/or your team work?
+By utitlizing the VSCode testing extension all our tests are easily able to be run at the same time with one click, with the added benefit that it displays each tests state and based on how our test library is set up we can run tests for just the code we are working on to make the process faster during development. This was especially helpful earlier on in the development of our app and when we made major changes the week after Thanksgiving break since we worried less about the tests other people were working on fixing and could focus on our own work but it also made sure that during the merging process itself we could more easily triangulate what issues arose even if no code conflicts occured cause if the logic isn't behaving after a merge but tests are being failed a deeper issue is still present and we know where. The CI I wrote along with Claude also means that these tests on top of first running flutter pub get to get the packageages specefied by the .yaml files and flutter analyze which runs a static analyzer over our project.
+
+![Homescreen prototype](/images/CI.png)
+![Homescreen prototype](/images/Tsts.png)
 
 ## Design
 ### Needfinding
@@ -58,8 +55,10 @@ The questions we intended on answering with our prototypes are: How easy and inu
 ### Infrastructure
 
 ### Self-learning
+My tech tutrorial was about Flutter which is a UI SDK using the dart langauge thorugh this I was able to make the loggin and session persistence handles thorugh our app, setting up a series of files that work with one another to verify valid credentials for signup, querry to Supabase database and email authentication in order for Supabase to create the valid rows for a Grinnell College student account, including using a valid grinnell email, secure password, and username that is not taken. Supabase is then tasked with creating two keys for the user that refelct their session, a current key that validates a user as being signed in, and a timeout key that is used once the current key times out and is generate again once switched to the current key. It seems convenient to use this and it works well with the UI elements of flutter since the library to interact between Supabase and Flutter already exists and handles log-in, sign-up, sign-out, checking username, checking sign-in status, and throwing errors but not all of the errors thrown are valuable or easy to read for users so I still had to make custom error messages for some so users understood what was wrong.
 
 ### Process
+We utilized standup meeting as well as the github project board a lot. The standup meetings helped us check in quickly despite our schedules not working well with one another which was the most important thing for us especially when leading up to major milestones like MVP and presentations since it was the best way for us to get together and check in with one another. The github project board has helped us out a lto too since it not only allows us to easily arrange the work we are doing ourselves and prioritize what we need to do ut it serves as a good way to check and view the progress of one another's work. Github also is setup to utilize CI which makes it helpful for us when making pull requests to main, since we don't have to manually check the tests for someone else's requests. We've not been the best consistently with all of these but the project board and standup meetings have been the most consistently used since it is fairly straightforward. The CI was the harder part since for a while it wasn't working and we weren't knowlwedgable enough about CI's to really understand why and paired iwth that our pull requests got forced when we should've allowed others to review them more thoroughly.
 
 ### Collaboration 
 
