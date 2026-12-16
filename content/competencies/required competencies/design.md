@@ -26,3 +26,33 @@ The questions we intended on answering with our prototypes are: How easy and inu
 ![Homescreen prototype](/images/ItmVw.jpg)
 
 ### Evaluation
+Design of Study:
+
+Q's During Use:
+- Make an account
+- Log a dish
+- Explore the app
+- Find your reviews
+
+Q's After Use:
+- What do you think could improve the app?
+- How difficult was it to find what you wanted to rate?
+- Did the accessibility options affect your experience?
+- What disadvantages/advantages do you think this app has for students?
+- How freqeuently would you use it?
+
+Results:
+- Making an account straight forward.
+- Logging a dish was pretty self explanatory, person didn't ask what to do.
+- Finding your reviews was a bit unclear where but did find it in the end, thought you could click the date to see the reviews you made today.
+- Would want to add subheadings or little explanaiton of stations people may not know the name of, such as sub-station isntead of 8th ave deli.
+- Not obvious what to rate for certain stations that have a "build your own" nature.
+- Said it was very easy to find what they wanted to rate.
+- Didn't end up using the accessibility features but found them nice even if they don't need them.
+- Think it's overall helpful but would want it to be an app instead of a website as it is right now.
+- They would use it a few times a week mostly to check menu cause they don't care too much but said they're friends would likely use it a lot.
+
+Future:
+- Would want to add maybe something to clarify stations, have heard others say they don't know them by name.
+- Adding recipes would also be nice too, or tips for saute/stir fry/deli station as previous usuers suggested and would clear up where to review for each station.
+- Making it an app would greatly increase people's desire to use it so it would be ideal.
