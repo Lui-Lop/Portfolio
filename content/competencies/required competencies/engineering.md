@@ -1,0 +1,19 @@
+---
+title: "Engineering"
+date: "2026-11-18T10:00:00-03:00"
+draft: false
+weight: 3
+---
+
+## Engineering
+### Infrastructure
+We used the Supabase CLI which linked our project and migration files to each other's projects and Supabase. One thiing I ended up using a lot and was tasked to do was the CI which did cause use a lot of issues. It really only runs our tests and some of flutter's built in analysis tools to ensure the project has no syntax errors without having to run it so we can tell our app works through github especially when we make pull requests. However, part of the issue we ran into was Flutter analyze and some of our tests were marking things as wrong since I had a more recent version of flutter installed on my device and so I was using the most recent packages, but I believe Mia and maybe Sal were using an older version or were at least writing code with an older package for the UI that was going to be depreciated so our tests/Flutter analyze would not pass whenever they merged because I set it up my code and tests for the new version but they didn't and we'd get mutliple warnings about it causing our CI to fail. Once we figured that out it was actually very helpful to have our CI since even if we needed to still conflict issues we didn't have to open up the merge view in VSCode and check if anything was failing because it was just tell us all the issues in GitHub.
+
+
+### Self-learning
+My tech tutorial was about Flutter which is a UI SDK using the dart langauge thorugh this I was able to make the loggin and session persistence handles thorugh our app, setting up a series of files that work with one another to verify valid credentials for signup, querry to Supabase database and email authentication in order for Supabase to create the valid rows for a Grinnell College student account, including using a valid grinnell email, secure password, and username that is not taken. Supabase is then tasked with creating two keys for the user that refelct their session, a current key that validates a user as being signed in, and a timeout key that is used once the current key times out and is generate again once switched to the current key. It seems convenient to use this and it works well with the UI elements of flutter since the library to interact between Supabase and Flutter already exists and handles log-in, sign-up, sign-out, checking username, checking sign-in status, and throwing errors but not all of the errors thrown are valuable or easy to read for users so I still had to make custom error messages for some so users understood what was wrong.
+
+### Process
+We utilized standup meeting as well as the github project board a lot. The standup meetings helped us check in quickly despite our schedules not working well with one another which was the most important thing for us especially when leading up to major milestones like MVP and presentations since it was the best way for us to get together and check in with one another. The github project board has helped us out a lto too since it not only allows us to easily arrange the work we are doing ourselves and prioritize what we need to do ut it serves as a good way to check and view the progress of one another's work. Github also is setup to utilize CI which makes it helpful for us when making pull requests to main, since we don't have to manually check the tests for someone else's requests. We've not been the best consistently with all of these but the project board and standup meetings have been the most consistently used since it is fairly straightforward. The CI was the harder part since for a while it wasn't working and we weren't knowlwedgable enough about CI's to really understand why and paired iwth that our pull requests got forced when we should've allowed others to review them more thoroughly.
+
+### Collaboration 

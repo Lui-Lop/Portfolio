@@ -5,3 +5,8 @@ theme = 'neopost'
 
 [params]
   theme = 'light-blue'
+[menu]
+  [[menu.main]]
+    name = "Competencies"
+    url = "/competencies/"
+    weight = 10

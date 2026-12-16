@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div id="single-post">
+    <article>
+        <h2>{{ .Title }}</h2>
+        {{ with .Content }}
+        <div class="auto-numbering" id="full-content">{{ . }}</div>
+        {{ end }}
+        {{ with .Pages }}
+        <ul>
+            {{ range . }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{ end }}
+        </ul>
+        {{ end }}
+    </article>
+</div>
+{{ end }}
