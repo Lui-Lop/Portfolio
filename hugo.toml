@@ -1,4 +1,4 @@
-baseURL = 'https://example.com/'
+baseURL = 'https://lui-lop.github.io/Portfolio/'
 locale = 'en-us'
 title = 'My New Hugo Project'
 theme = 'neopost'
