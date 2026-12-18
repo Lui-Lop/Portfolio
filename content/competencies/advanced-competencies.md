@@ -13,6 +13,7 @@ Flutter comes with a linter already a part of the default setup of any flutter p
 
 ## Verification
 ### Testing Technologies
+I added an interface along with the help of Claude that alows for the code to be ran with a fake or real db that way we can run tests on the expected behavior of the app wihtout utilizing a real database, on top of this we can setup docker to run containers that emulate a local version of the db so we can make test user actions as well with the actualy queries being made in SQL. Both of these combined allow us to test the currently exisiting menu, profile screen, and ratings to be tested in both and verify behavior through what the other tests check, it's allowing us to cover a greater range of the code since we couldn't breviously check this easily without having our app run but now it can be done locally and as part of the CI it runs on push/pull requests too. We have been able to test this all before by hand and just mentally what we think should happen but with concrete tests it also frees us overlooking things when running it by hand. In the future we can add even more tests to verify behavior for the rest of the app since things like the add item screen have not been tested using this interface and docker local db which would be helpful since it also relies on our db.
 
 ## Design
 ### Acessible Design
